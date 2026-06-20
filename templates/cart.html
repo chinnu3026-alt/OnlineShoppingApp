@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#eef5f5;
+        }
+
+        .cart-box{
+            width:600px;
+            margin:80px auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 10px lightgray;
+            text-align:center;
+        }
+
+        button{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:8px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+<div style="
+background:#1e40af;
+color:white;
+padding:20px;
+font-size:35px;
+font-weight:bold;
+">
+🛍️ ShopEasy
+</div>
+
+<div class="cart-box">
+
+    <h1>🛒 Shopping Cart</h1>
+
+    <div id="cart-items"></div>
+
+    <h2 id="total">Total: ₹0</h2>
+
+    <a href="/checkout">
+        <button>💳 Proceed to Checkout</button>
+    </a>
+
+</div>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let cartItems = document.getElementById("cart-items");
+let total = 0;
+
+if(cart.length === 0){
+    cartItems.innerHTML = "<h3>🛒 Cart is Empty</h3>";
+}
+else{
+    let html = "";
+
+    cart.forEach((item,index)=>{
+
+        total += item.price;
+
+        html += `
+        <div style="padding:10px;margin:10px;background:#f8f8f8;border-radius:8px;">
+            <b>${item.name}</b> - ₹${item.price.toLocaleString()}
+            <button onclick="removeItem(${index})"
+            style="float:right;background:red;color:white;border:none;padding:5px 10px;border-radius:5px;">
+            ❌ Remove
+            </button>
+        </div>
+        `;
+    });
+
+    cartItems.innerHTML = html;
+}
+
+document.getElementById("total").innerHTML =
+"💰 Total: ₹" + total.toLocaleString();
+
+function removeItem(index){
+    cart.splice(index,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+</script>
+</body>
+</html>

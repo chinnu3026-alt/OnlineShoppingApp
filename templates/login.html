@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopEasy Login</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#eef7f7;
+        }
+
+        nav{
+            background:#0d47c7;
+            color:white;
+            padding:20px;
+            font-size:35px;
+            font-weight:bold;
+        }
+
+        .login-box{
+            width:450px;
+            background:white;
+            margin:80px auto;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#0d1b5e;
+            margin-bottom:30px;
+            font-size:50px;
+        }
+
+        label{
+            font-weight:bold;
+            display:block;
+            margin-top:15px;
+            margin-bottom:5px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:25px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        p{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        a{
+            text-decoration:none;
+            color:#2563eb;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>ShopEasy</nav>
+
+<div class="login-box">
+
+    <h1>Login👤</h1>
+
+    <form action="/home" method="get">
+
+        <label>👤Username</label>
+        <input type="text" placeholder="chinmayi" required>
+
+        <label>🔒Password</label>
+        <input type="password" placeholder="1234" required>
+
+        <button type="submit">🚀Login</button>
+
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="/signup"> Sign Up</a>
+    </p>
+
+</div>
+
+</body>
+</html>

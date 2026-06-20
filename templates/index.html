@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopEasy</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div><b>🛒 ShopEasy</b></div>
+
+    <ul>
+        <li><a href="/home">🏠 Home</a></li>
+        <li><a href="/home">📦 Products</a></li>
+        <li><a href="/cart">🛍️ Cart</a></li>
+        <li><a href="/">👤 Login</a></li>
+    </ul>
+</nav>
+
+<h1>Online Shopping Management System</h1>
+
+<h2>
+    Cart Items:
+    <span id="cart-count">0</span>
+</h2>
+
+<input
+    type="text"
+    id="search"
+    placeholder="Search Products..."
+    onkeyup="searchProducts()">
+
+<div class="container">
+
+    <div class="product-card">
+        <img src="{{ url_for('static', filename='images/laptop.jpg') }}">
+
+        <h2>Laptop</h2>
+
+        <p>Price: ₹1,50,000</p>
+
+        <button onclick="addToCart('Laptop',150000)">
+            ➕ Add to Cart
+        </button>
+    </div>
+
+    <div class="product-card">
+        <img src="{{ url_for('static', filename='images/mobile.jpg') }}">
+
+        <h2>Mobile</h2>
+
+        <p>Price: ₹90,000</p>
+
+        <button onclick="addToCart('Mobile',90000)">
+            ➕ Add to Cart
+        </button>
+    </div>
+
+    <div class="product-card">
+        <img src="{{ url_for('static', filename='images/headphones.jpg') }}">
+
+        <h2>Headphones</h2>
+
+        <p>Price: ₹6,000</p>
+
+        <button onclick="addToCart('Headphones',6000)">
+            ➕ Add to Cart
+        </button>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
